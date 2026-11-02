@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Presentation
+- Use shared cover and article-discovery helpers for the index and article pages so uploaded images remain uncropped and browsing is consistent.
