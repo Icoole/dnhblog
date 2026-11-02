@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight, ArrowUpRight, Flower2, Search } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { PostCover } from "@/components/post-cover";
+import { filterArticles } from "@/lib/post-discovery";
 
-import { listPosts, type BlogPost } from "@/lib/posts.functions";
+import { listPosts } from "@/lib/posts.functions";
 import { SiteShell } from "@/components/site-chrome";
 
 const postsQuery = queryOptions({
@@ -38,109 +42,65 @@ export const Route = createFileRoute("/")({
 });
 
 function formatDate(value: string) {
-  return new Date(value)
-    .toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
-    .toUpperCase();
-}
-
-function CoverImage({ post, className }: { post: BlogPost; className?: string }) {
-  if (!post.cover_image_url) {
-    return <div className={`bg-gold-soft/40 ${className ?? ""}`} />;
-  }
-  return (
-    <img
-      src={post.cover_image_url}
-      alt={post.title}
-      className={`object-contain p-3 ${className ?? ""}`}
-      loading="lazy"
-    />
-  );
+  return new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 function BlogIndex() {
   const { data: posts } = useSuspenseQuery(postsQuery);
-  const featured = posts.find((p) => p.featured) ?? posts[0];
-  const rest = posts.filter((p) => p.id !== featured?.id);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const categories = ["All", ...new Set(posts.map((post) => post.category))];
+  const featured = posts.find((post) => post.featured) ?? posts[0];
+  const browsing = Boolean(search.trim()) || category !== "All";
+  const articles = filterArticles(browsing ? posts : posts.filter((post) => post.id !== featured?.id), search, category);
 
   return (
     <SiteShell>
-      <section className="brand-wash py-20 text-center">
-        <p className="label-caps text-xs text-primary">The Wholesome Blog</p>
-        <h1 className="script-title mt-3 text-6xl md:text-7xl">Reflections &amp; Insights</h1>
-        <p className="mx-auto mt-5 max-w-xl px-6 text-muted-foreground">
-          Writings on leadership, faith, wholeness, and the quiet work of building a purposeful
-          life.
-        </p>
+      <section className="mx-auto max-w-6xl px-6 pb-10 pt-12 md:pt-16 editorial-enter">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
+          <p className="label-caps flex items-center gap-2 text-xs text-primary"><Flower2 className="h-4 w-4 text-gold" /> The Wholesome Blog</p>
+          <p className="text-xs text-muted-foreground">Faith · Leadership · Purposeful living</p>
+        </div>
+        <h1 className="script-title mt-6 text-5xl md:text-7xl">The Daffodils Journal<span className="text-gold">.</span></h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">Reflections on faith, wholeness, and the quiet work of building a purposeful life.</p>
       </section>
 
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        {!featured ? (
-          <p className="py-16 text-center text-muted-foreground">
-            No posts yet. Add the first one from the admin page.
-          </p>
-        ) : (
-          <article className="grid overflow-hidden rounded-lg border border-border bg-card shadow-sm md:grid-cols-2">
-            <div className="relative min-h-64 bg-cream/50">
-              <CoverImage post={featured} className="h-full w-full absolute inset-0" />
-              <span className="label-caps absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-[0.6rem] text-primary-foreground">
-                Featured
-              </span>
-            </div>
-            <div className="flex flex-col justify-center p-10">
-              <div className="label-caps flex flex-wrap items-center gap-4 text-[0.65rem] text-muted-foreground">
-                <span className="text-primary">{featured.category}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="h-3 w-3" /> {formatDate(featured.published_at)}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3" /> {featured.read_minutes} min read
-                </span>
-              </div>
-              <h2 className="script-title mt-4 text-5xl">{featured.title}</h2>
-              <p className="mt-4 text-muted-foreground">{featured.excerpt}</p>
-              <Link
-                to="/blog/$slug"
-                params={{ slug: featured.slug }}
-                className="label-caps mt-6 inline-flex items-center gap-2 text-xs text-primary"
-              >
-                Read article <ArrowRight className="h-3 w-3" />
-              </Link>
+      {!browsing && featured ? (
+        <section className="border-y border-border bg-secondary/50">
+          <article className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-8 md:grid-cols-[1.05fr_1fr] md:gap-14 md:py-12 editorial-enter editorial-late">
+            <Link to="/blog/$slug" params={{ slug: featured.slug }} aria-label={`Read ${featured.title}`}>
+              <PostCover url={featured.cover_image_url} title={featured.title} large />
+            </Link>
+            <div>
+              <p className="label-caps inline-flex items-center gap-2 text-xs text-primary"><span className="h-2 w-2 rounded-full bg-gold" /> Editor’s pick <span className="text-muted-foreground">/ {featured.category}</span></p>
+              <h2 className="font-serif mt-5 text-4xl leading-tight md:text-5xl"><Link to="/blog/$slug" params={{ slug: featured.slug }}>{featured.title}</Link></h2>
+              <p className="mt-5 text-base leading-8 text-muted-foreground">{featured.excerpt}</p>
+              <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground"><span>{formatDate(featured.published_at)}</span><span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {featured.read_minutes} min read</span></div>
+              <Button asChild className="mt-8" size="lg"><Link to="/blog/$slug" params={{ slug: featured.slug }}>Read the story <ArrowUpRight /></Link></Button>
             </div>
           </article>
-        )}
+        </section>
+      ) : null}
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {rest.map((post) => (
-            <article
-              key={post.id}
-              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card"
-            >
-              <div className="relative h-48 bg-cream/50">
-                <CoverImage post={post} className="h-full w-full absolute inset-0" />
-                <span className="label-caps absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-[0.6rem] text-primary-foreground">
-                  {post.category}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <div className="label-caps flex items-center gap-3 text-[0.65rem] text-muted-foreground">
-                  <span>{formatDate(post.published_at)}</span>
-                  <span>•</span>
-                  <span>{post.read_minutes} min read</span>
-                </div>
-                <h3 className="script-title mt-3 text-3xl">{post.title}</h3>
-                <p className="mt-3 flex-1 text-sm text-muted-foreground">{post.excerpt}</p>
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: post.slug }}
-                  className="label-caps mt-5 inline-flex items-center gap-2 text-xs text-primary"
-                >
-                  Read more <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </article>
-          ))}
+      <section className="mx-auto max-w-6xl px-6 pt-14" aria-label="Browse articles">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><p className="label-caps text-xs text-primary">Ideas to grow with</p><h2 className="font-serif mt-2 text-4xl">{browsing ? "Explore the journal" : "More from the journal"}</h2></div>
+          <label className="flex h-11 w-full items-center gap-2 rounded-md border border-input bg-card px-3 sm:w-72"><Search className="h-4 w-4 text-muted-foreground" /><input aria-label="Search articles" placeholder="Search articles…" value={search} onChange={(event) => setSearch(event.target.value)} className="min-w-0 flex-1 bg-transparent text-sm outline-none" /></label>
         </div>
-      </div>
+        <div className="my-7 flex flex-wrap gap-2" aria-label="Article categories">
+          {categories.map((item) => <Button key={item} size="sm" variant={category === item ? "default" : "ghost"} onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</Button>)}
+        </div>
+        {articles.length ? <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((post) => <article key={post.id} className="story-item min-w-0">
+            <Link to="/blog/$slug" params={{ slug: post.slug }} aria-label={`Read ${post.title}`}><PostCover url={post.cover_image_url} title={post.title} /></Link>
+            <div className="pt-5"><p className="label-caps text-xs font-medium text-primary">{post.category}</p>
+              <h3 className="font-serif mt-3 text-3xl leading-tight"><Link to="/blog/$slug" params={{ slug: post.slug }}>{post.title}</Link></h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{post.excerpt}</p>
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground"><span>{formatDate(post.published_at)} · {post.read_minutes} min</span><Link to="/blog/$slug" params={{ slug: post.slug }} className="inline-flex items-center gap-1 text-primary">Read <ArrowRight className="h-4 w-4" /></Link></div>
+            </div>
+          </article>)}
+        </div> : <div className="py-16 text-center"><Flower2 className="mx-auto h-8 w-8 text-gold" /><h3 className="font-serif mt-4 text-3xl">{posts.length ? "No stories found" : "The journal is growing"}</h3>{browsing && <Button variant="link" onClick={() => { setSearch(""); setCategory("All"); }}>View all articles</Button>}</div>}
+      </section>
     </SiteShell>
   );
 }
