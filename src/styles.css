@@ -48,33 +48,34 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.008 95);
-  --foreground: oklch(0.25 0.02 62);
+  --background: oklch(0.985 0.004 110);
+  --foreground: oklch(0.25 0.035 160);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.02 62);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.02 62);
-  --primary: oklch(0.72 0.125 80);
+  --primary: oklch(0.37 0.065 160);
   --primary-foreground: oklch(0.99 0.008 95);
-  --secondary: oklch(0.945 0.025 92);
-  --secondary-foreground: oklch(0.3 0.03 65);
-  --muted: oklch(0.95 0.018 93);
-  --muted-foreground: oklch(0.52 0.02 70);
-  --accent: oklch(0.93 0.04 92);
+  --secondary: oklch(0.94 0.025 145);
+  --secondary-foreground: oklch(0.3 0.055 160);
+  --muted: oklch(0.955 0.012 145);
+  --muted-foreground: oklch(0.48 0.018 155);
+  --accent: oklch(0.94 0.04 95);
   --accent-foreground: oklch(0.3 0.03 65);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.99 0.005 95);
-  --border: oklch(0.9 0.02 90);
-  --input: oklch(0.9 0.02 90);
-  --ring: oklch(0.72 0.125 80);
-  --cream: oklch(0.945 0.035 93);
+  --border: oklch(0.88 0.016 145);
+  --input: oklch(0.88 0.016 145);
+  --ring: oklch(0.37 0.065 160);
+  --cream: oklch(0.97 0.015 100);
   --gold: oklch(0.72 0.125 80);
   --gold-soft: oklch(0.87 0.07 88);
   --leaf: oklch(0.48 0.13 134);
-  --font-display: "Dancing Script", cursive;
-  --font-label: "Oswald", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-display: "Instrument Serif", serif;
+  --font-label: "Work Sans", sans-serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --shadow-editorial: 0 12px 32px color-mix(in oklch, var(--primary) 7%, transparent);
 }
 
 @layer base {
@@ -86,27 +87,39 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    background-image: linear-gradient(135deg, color-mix(in oklch, var(--gold-soft) 12%, transparent), transparent 42%, color-mix(in oklch, var(--leaf) 5%, transparent));
-    background-attachment: fixed;
+    letter-spacing: 0;
   }
 }
 
 @utility brand-wash {
-  background-color: var(--cream);
-  background-image: linear-gradient(120deg, color-mix(in oklch, var(--gold-soft) 26%, transparent), transparent 48%, color-mix(in oklch, var(--leaf) 10%, transparent));
+   background-color: var(--secondary);
 }
 
 @utility label-caps {
   font-family: var(--font-label);
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 @utility script-title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.15;
 }
+
+.brand-script { font-family: "Dancing Script", cursive; }
+.cover-frame { display: flex; align-items: center; justify-content: center; height: 320px; background: var(--cream); overflow: hidden; border-radius: var(--radius); }
+.cover-frame img { height: 100%; width: 100%; object-fit: contain; transition: transform 500ms ease; }
+.cover-frame-large { height: 460px; }
+.editorial-cover { background: var(--secondary); border-bottom: 3px solid var(--gold); border-radius: var(--radius); }
+.story-item { transition: transform 250ms ease; }
+.story-item:hover { transform: translateY(-4px); }
+.story-item:hover .cover-frame img { transform: scale(1.025); }
+.editorial-enter { animation: editorial-enter 650ms ease both; }
+.editorial-late { animation-delay: 120ms; }
+@keyframes editorial-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) { .cover-frame { height: 340px; } .cover-frame-large { height: 420px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 @utility prose-wholesome {
   & p {
