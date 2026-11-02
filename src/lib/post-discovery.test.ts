@@ -1,4 +1,5 @@
-import { expect, test } from "bun:test";
+import { test } from "node:test";
+import { deepStrictEqual } from "node:assert/strict";
 import { filterArticles } from "./post-discovery";
 
 const posts = [
@@ -6,11 +7,11 @@ const posts = [
   { title: "Faith at Work", excerpt: "Purpose every day", category: "Faith" },
 ];
 test("article search matches titles regardless of case", () => {
-  expect(filterArticles(posts, "  SEED ", "All")).toEqual([posts[0]]);
+  deepStrictEqual(filterArticles(posts, "  SEED ", "All"), [posts[0]]);
 });
 test("category selection shows only its articles", () => {
-  expect(filterArticles(posts, "", "Faith")).toEqual([posts[1]]);
+  deepStrictEqual(filterArticles(posts, "", "Faith"), [posts[1]]);
 });
 test("search and category selection apply together", () => {
-  expect(filterArticles(posts, "Seed", "Faith")).toEqual([]);
+  deepStrictEqual(filterArticles(posts, "Seed", "Faith"), []);
 });
