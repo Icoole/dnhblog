@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Clock, LinkIcon } from "lucide-react";
 
-import { getPost } from "@/lib/posts.functions";
+import { getPost, listPosts } from "@/lib/posts.functions";
+import { PostCover } from "@/components/post-cover";
 import { SiteShell } from "@/components/site-chrome";
 import { PostInteractions } from "@/components/post-interactions";
 import { SharePost } from "@/components/share-post";
@@ -12,17 +13,21 @@ const postQuery = (slug: string) =>
     queryKey: ["post", slug],
     queryFn: () => getPost({ data: { slug } }),
   });
+const relatedQuery = queryOptions({ queryKey: ["posts"], queryFn: () => listPosts() });
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ context, params }) => {
-    const post = await context.queryClient.ensureQueryData(postQuery(params.slug));
+    const [post] = await Promise.all([
+      context.queryClient.ensureQueryData(postQuery(params.slug)),
+      context.queryClient.ensureQueryData(relatedQuery),
+    ]);
     if (!post) throw notFound();
     return post;
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Unavailable — Daffodils Nexus Hub" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Unavailable — Daffodils Nexus Hub" }, { name: "description", content: "This journal article is unavailable." }, { property: "og:title", content: "Unavailable — Daffodils Nexus Hub" }, { property: "og:description", content: "This journal article is unavailable." }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }],
       };
     }
     return {
@@ -33,7 +38,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: loaderData.excerpt },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(loaderData.cover_image_url
+        ...(loaderData.cover_image_url?.startsWith("https://")
           ? [
               { property: "og:image", content: loaderData.cover_image_url },
               { name: "twitter:image", content: loaderData.cover_image_url },
@@ -73,18 +78,20 @@ function embedUrl(url: string) {
 function PostPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(postQuery(slug));
+  const { data: allPosts } = useSuspenseQuery(relatedQuery);
   if (!data) return null;
   const links = (Array.isArray(data.links) ? data.links : []) as PostLink[];
   const embed = data.video_url ? embedUrl(data.video_url) : null;
 
   return (
     <SiteShell>
-      <article className="mx-auto max-w-3xl px-6 py-16">
+      <article className="mx-auto max-w-3xl px-6 py-12 editorial-enter">
         <Link to="/" className="label-caps inline-flex items-center gap-2 text-xs text-primary">
           <ArrowLeft className="h-3 w-3" /> All articles
         </Link>
         <p className="label-caps mt-8 text-xs text-primary">{data.category}</p>
         <h1 className="script-title mt-2 text-5xl md:text-6xl">{data.title}</h1>
+        <p className="mt-5 font-serif text-2xl leading-relaxed text-muted-foreground">{data.excerpt}</p>
         <div className="label-caps mt-4 flex flex-wrap items-center gap-4 text-[0.65rem] text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <Calendar className="h-3 w-3" />
@@ -100,16 +107,12 @@ function PostPage() {
         </div>
 
         {data.cover_image_url ? (
-          <div className="mt-10 flex max-h-[42rem] min-h-64 items-center justify-center overflow-hidden rounded-lg border border-border bg-cream/50 p-2">
-            <img
-              src={data.cover_image_url}
-              alt={data.title}
-              className="max-h-[40rem] w-full object-contain"
-            />
+          <div className="mt-10">
+            <PostCover url={data.cover_image_url} title={data.title} large />
           </div>
         ) : null}
 
-        <div className="prose-wholesome mt-10 text-base leading-relaxed">
+        <div className="prose-wholesome mt-10 text-lg leading-relaxed">
           {data.content.split(/\n{2,}/).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -153,6 +156,19 @@ function PostPage() {
 
         <SharePost title={data.title} slug={data.slug} />
         <PostInteractions postId={data.id} />
+        <section className="mt-16 border-t border-border pt-8" aria-label="More articles">
+          <p className="label-caps text-xs text-primary">Keep reading</p>
+          <h2 className="font-serif mt-2 text-4xl">More to reflect on</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {allPosts.filter((post) => post.id !== data.id).slice(0, 2).map((post) => (
+              <Link key={post.id} to="/blog/$slug" params={{ slug: post.slug }} className="story-item">
+                <PostCover url={post.cover_image_url} title={post.title} />
+                <p className="mt-4 text-xs text-primary">{post.category}</p>
+                <h3 className="font-serif mt-2 text-3xl">{post.title}</h3>
+              </Link>
+            ))}
+          </div>
+        </section>
       </article>
     </SiteShell>
   );

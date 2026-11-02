@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Copy, Facebook, Linkedin, MessageCircle, Share2, Twitter } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function SharePost({ title, slug }: { title: string; slug: string }) {
   const [url, setUrl] = useState(`https://dnhblog.lovable.app/blog/${slug}`);
@@ -24,20 +25,20 @@ export function SharePost({ title, slug }: { title: string; slug: string }) {
     "label-caps inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-[0.65rem] hover:border-primary hover:text-primary";
 
   return (
-    <section className="mt-12 rounded-lg border border-border bg-cream/50 p-5">
+    <section className="mt-12 border-y border-border py-6">
       <p className="label-caps text-xs text-primary">Share this post</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {canNative ? (
-          <button className={btn} onClick={() => void navigator.share({ title, url }).catch(() => {})}>
+          <Button variant="outline" className={btn} onClick={() => void navigator.share({ title, url }).catch(() => {})}>
             <Share2 className="h-3 w-3" /> Share
-          </button>
+          </Button>
         ) : null}
         {links.map(({ label, icon: Icon, href }) => (
-          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
+          <Button key={label} variant="outline" asChild className={btn}><a href={href} target="_blank" rel="noopener noreferrer">
             <Icon className="h-3 w-3" /> {label}
-          </a>
+          </a></Button>
         ))}
-        <button
+        <Button variant="outline"
           className={btn}
           onClick={async () => {
             await navigator.clipboard.writeText(url);
@@ -45,7 +46,7 @@ export function SharePost({ title, slug }: { title: string; slug: string }) {
           }}
         >
           <Copy className="h-3 w-3" /> Copy link
-        </button>
+        </Button>
       </div>
     </section>
   );
