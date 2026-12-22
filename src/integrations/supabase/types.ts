@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           author_name: string
@@ -58,6 +59,7 @@ export type Database = {
           reaction_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -94,7 +96,7 @@ export type Database = {
           excerpt: string
           featured: boolean
           id: string
-          links: Json
+          links: NonNullable<Json>
           published: boolean
           published_at: string
           read_minutes: number
@@ -103,6 +105,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category?: string
@@ -112,7 +115,7 @@ export type Database = {
           excerpt?: string
           featured?: boolean
           id?: string
-          links?: Json
+          links?: NonNullable<Json>
           published?: boolean
           published_at?: string
           read_minutes?: number
@@ -130,7 +133,7 @@ export type Database = {
           excerpt?: string
           featured?: boolean
           id?: string
-          links?: Json
+          links?: NonNullable<Json>
           published?: boolean
           published_at?: string
           read_minutes?: number
@@ -148,6 +151,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
