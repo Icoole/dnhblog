@@ -17,7 +17,6 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1 sm:gap-4 text-xs" aria-label="Main navigation">
           <Button variant="ghost" size="sm" asChild><Link to="/">Journal</Link></Button>
-          <Button variant="outline" size="sm" asChild><Link to="/admin">Admin <ArrowUpRight /></Link></Button>
         </nav>
       </div>
     </header>
