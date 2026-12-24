@@ -12,8 +12,15 @@ export function PostCover({ url, title, large = false }: { url: string | null; t
     </div>
   );
   return (
-    <div className={`cover-frame ${large ? "cover-frame-large" : ""}`}>
-      <img src={url} alt={title} onError={() => setFailed(true)} loading={large ? "eager" : "lazy"} />
+    <div className={`cover-frame cover-frame-image ${large ? "cover-frame-large" : ""}`}>
+      <img
+        src={url}
+        alt={title}
+        onError={() => setFailed(true)}
+        loading={large ? "eager" : "lazy"}
+        fetchPriority={large ? "high" : "auto"}
+        decoding="async"
+      />
     </div>
   );
 }

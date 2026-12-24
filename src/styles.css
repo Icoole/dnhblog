@@ -71,10 +71,10 @@
   --gold: oklch(0.72 0.125 80);
   --gold-soft: oklch(0.87 0.07 88);
   --leaf: oklch(0.48 0.13 134);
-  --font-display: "Instrument Serif", serif;
-  --font-label: "Work Sans", sans-serif;
-  --font-body: "Work Sans", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-label: "Source Sans 3", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
   --shadow-editorial: 0 12px 32px color-mix(in oklch, var(--primary) 7%, transparent);
 }
 
@@ -87,7 +87,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    letter-spacing: 0;
+    letter-spacing: 0.005em;
+    line-height: 1.65;
   }
 }
 
@@ -97,7 +98,8 @@
 
 @utility label-caps {
   font-family: var(--font-label);
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -110,13 +112,18 @@
 .brand-script { font-family: "Dancing Script", cursive; }
 .cover-frame { display: flex; align-items: center; justify-content: center; height: 320px; background: var(--cream); overflow: hidden; border-radius: var(--radius); }
 .cover-frame img { height: 100%; width: 100%; object-fit: contain; transition: transform 500ms ease; }
+.cover-frame-image { animation: cover-float 7.5s ease-in-out infinite; box-shadow: 0 14px 30px -18px color-mix(in oklch, var(--primary) 48%, transparent), 0 0 24px -13px color-mix(in oklch, var(--gold) 55%, transparent); transition: box-shadow 450ms ease; }
+.cover-frame-image:hover, .story-item:hover .cover-frame-image { box-shadow: 0 18px 34px -15px color-mix(in oklch, var(--primary) 52%, transparent), 0 0 32px -10px color-mix(in oklch, var(--gold) 68%, transparent); }
 .cover-frame-large { height: 460px; }
 .editorial-cover { background: var(--secondary); border-bottom: 3px solid var(--gold); border-radius: var(--radius); }
 .story-item { transition: transform 250ms ease; }
 .story-item:hover { transform: translateY(-4px); }
 .story-item:hover .cover-frame img { transform: scale(1.025); }
+.story-item:nth-child(3n + 2) .cover-frame-image { animation-delay: -2.5s; }
+.story-item:nth-child(3n) .cover-frame-image { animation-delay: -5s; }
 .editorial-enter { animation: editorial-enter 650ms ease both; }
 .editorial-late { animation-delay: 120ms; }
+@keyframes cover-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes editorial-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 640px) { .cover-frame { height: 340px; } .cover-frame-large { height: 420px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
