@@ -171,6 +171,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_post_reaction_counts: {
+        Args: { requested_post_id: string }
+        Returns: {
+          reaction_count: number
+          reaction_type: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

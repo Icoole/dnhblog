@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Heart, Lightbulb, Sparkles, Sprout } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -15,32 +15,24 @@ const reactions = [
 
 type ReactionKey = (typeof reactions)[number]["key"];
 
-function getReaderId() {
-  const storageKey = "daffodils-reader-id";
-  const current = window.localStorage.getItem(storageKey);
-  if (current) return current;
-  const created = crypto.randomUUID();
-  window.localStorage.setItem(storageKey, created);
-  return created;
-}
+type ReactionSummary = {
+  counts: Record<ReactionKey, number>;
+  selected: ReactionKey | null;
+};
 
 export function PostInteractions({ postId }: { postId: string }) {
   const queryClient = useQueryClient();
-  const [readerId, setReaderId] = useState<string>();
   const [name, setName] = useState("");
   const [comment, setComment] = useState("");
 
-  useEffect(() => setReaderId(getReaderId()), []);
-
-  const { data: reactionRows = [] } = useQuery({
+  const reactionSummary = useQuery<ReactionSummary>({
     queryKey: ["post-reactions", postId],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("post_reactions")
-        .select("client_id,reaction_type")
-        .eq("post_id", postId);
-      if (error) throw error;
-      return data;
+      const response = await fetch(`/api/post-reactions?postId=${encodeURIComponent(postId)}`, {
+        credentials: "same-origin",
+      });
+      if (!response.ok) throw new Error("Reaction totals are unavailable.");
+      return (await response.json()) as ReactionSummary;
     },
   });
 
@@ -58,20 +50,18 @@ export function PostInteractions({ postId }: { postId: string }) {
     },
   });
 
-  const selected = reactionRows.find((row) => row.client_id === readerId)?.reaction_type;
-  const counts = reactionRows.reduce<Record<string, number>>((total, row) => {
-    total[row.reaction_type] = (total[row.reaction_type] ?? 0) + 1;
-    return total;
-  }, {});
+  const selected = reactionSummary.data?.selected;
+  const counts = reactionSummary.data?.counts;
 
   const reactMutation = useMutation({
     mutationFn: async (reactionType: ReactionKey) => {
-      if (!readerId) throw new Error("Please try again");
-      const { error } = await supabase.from("post_reactions").upsert(
-        { post_id: postId, client_id: readerId, reaction_type: reactionType },
-        { onConflict: "post_id,client_id" },
-      );
-      if (error) throw error;
+      const response = await fetch("/api/post-reactions", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ postId, reactionType }),
+      });
+      if (!response.ok) throw new Error("Your reaction could not be saved.");
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["post-reactions", postId] }),
     onError: () => toast.error("Your reaction could not be saved."),
@@ -113,12 +103,12 @@ export function PostInteractions({ postId }: { postId: string }) {
                 type="button"
                 variant={active ? "default" : "outline"}
                 className="h-auto min-h-14 flex-col gap-1 py-2"
-                disabled={!readerId || reactMutation.isPending}
+                disabled={!reactionSummary.data || reactMutation.isPending}
                 onClick={() => reactMutation.mutate(key)}
                 aria-pressed={active}
               >
                 <Icon aria-hidden="true" />
-                <span className="text-xs">{label} · {counts[key] ?? 0}</span>
+                <span className="text-xs">{label} · {counts?.[key] ?? 0}</span>
               </Button>
             );
           })}
