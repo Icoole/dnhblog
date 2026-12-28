@@ -97,6 +97,7 @@ export type Database = {
           featured: boolean
           id: string
           links: NonNullable<Json>
+          publication_area: string
           published: boolean
           published_at: string
           read_minutes: number
@@ -116,6 +117,7 @@ export type Database = {
           featured?: boolean
           id?: string
           links?: NonNullable<Json>
+          publication_area?: string
           published?: boolean
           published_at?: string
           read_minutes?: number
@@ -134,6 +136,7 @@ export type Database = {
           featured?: boolean
           id?: string
           links?: NonNullable<Json>
+          publication_area?: string
           published?: boolean
           published_at?: string
           read_minutes?: number
