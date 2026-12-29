@@ -1,18 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Clock, ArrowRight, ArrowUpRight, Flower2, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PostCover } from "@/components/post-cover";
 import { filterArticles } from "@/lib/post-discovery";
 
-import { listPosts } from "@/lib/posts.functions";
+import { postsQuery as areaPostsQuery } from "@/lib/post-queries";
 import { SiteShell } from "@/components/site-chrome";
 
-const postsQuery = queryOptions({
-  queryKey: ["posts"],
-  queryFn: () => listPosts(),
-});
+const postsQuery = areaPostsQuery("journal");
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(postsQuery),

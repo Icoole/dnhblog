@@ -15,6 +15,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiPostReactionsRouteImport } from './routes/api.post-reactions'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as RmeaIndexRouteImport } from './routes/rmea.index'
+import { Route as RmeaSlugRouteImport } from './routes/rmea.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +47,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RmeaIndexRoute = RmeaIndexRouteImport.update({
+  id: '/rmea/',
+  path: '/rmea/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RmeaSlugRoute = RmeaSlugRouteImport.update({
+  id: '/rmea/$slug',
+  path: '/rmea/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmea/': typeof RmeaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmea': typeof RmeaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,12 +84,28 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmea/': typeof RmeaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin' | '/api/post-reactions' | '/blog/$slug'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/api/post-reactions'
+    | '/blog/$slug'
+    | '/rmea/$slug'
+    | '/rmea/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin' | '/api/post-reactions' | '/blog/$slug'
+  to:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/api/post-reactions'
+    | '/blog/$slug'
+    | '/rmea/$slug'
+    | '/rmea'
   id:
     | '__root__'
     | '/'
@@ -82,6 +114,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/api/post-reactions'
     | '/blog/$slug'
+    | '/rmea/$slug'
+    | '/rmea/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -90,6 +124,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ApiPostReactionsRoute: typeof ApiPostReactionsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  RmeaSlugRoute: typeof RmeaSlugRoute
+  RmeaIndexRoute: typeof RmeaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -136,6 +172,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rmea/': {
+      id: '/rmea/'
+      path: '/rmea'
+      fullPath: '/rmea/'
+      preLoaderRoute: typeof RmeaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rmea/$slug': {
+      id: '/rmea/$slug'
+      path: '/rmea/$slug'
+      fullPath: '/rmea/$slug'
+      preLoaderRoute: typeof RmeaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -156,6 +206,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ApiPostReactionsRoute: ApiPostReactionsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  RmeaSlugRoute: RmeaSlugRoute,
+  RmeaIndexRoute: RmeaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

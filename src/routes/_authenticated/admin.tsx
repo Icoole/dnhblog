@@ -80,6 +80,7 @@ function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [publishAt, setPublishAt] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [area, setArea] = useState<"journal" | "rmea">("journal");
 
   function resetForm() {
     setEditingId(null);
@@ -93,6 +94,7 @@ function AdminPage() {
     setLinks([]);
     setFeatured(false);
     setPublishAt("");
+    setArea("journal");
   }
 
   function startEdit(p: NonNullable<typeof posts>[number]) {
@@ -106,6 +108,7 @@ function AdminPage() {
     setVideoUrl(p.video_url ?? "");
     setLinks(Array.isArray(p.links) ? (p.links as { label: string; url: string }[]) : []);
     setFeatured(p.featured);
+    setArea(p.publication_area === "rmea" ? "rmea" : "journal");
     {
       const d = new Date(p.published_at);
       setPublishAt(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16));
@@ -144,6 +147,7 @@ function AdminPage() {
         content,
         read_minutes: readMinutes,
         featured,
+        publication_area: area,
         cover_image_url: coverUrl || null,
         video_url: videoUrl || null,
         links: links.filter((l) => l.url),
@@ -172,7 +176,7 @@ function AdminPage() {
         id = data.id;
       }
       if (featured && id) {
-        await supabase.from("posts").update({ featured: false }).neq("id", id);
+        await supabase.from("posts").update({ featured: false }).neq("id", id).eq("publication_area", area);
       }
       toast.success(
         publishAt && new Date(publishAt) > new Date()
@@ -246,6 +250,26 @@ function AdminPage() {
         </div>
 
         <form onSubmit={savePost} className="mt-10 space-y-5">
+          <div role="group" aria-label="Publish to">
+            <p className={labelClass}>Publish to</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {([
+                { value: "journal", name: "Journal", note: "The main Daffodils blog" },
+                { value: "rmea", name: "RMEA", note: "Realities with MAE letters" },
+              ] as const).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={area === option.value}
+                  onClick={() => setArea(option.value)}
+                  className={`rounded-md border px-4 py-3 text-left transition-colors ${area === option.value ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:border-primary"}`}
+                >
+                  <span className="block text-sm font-semibold">{option.name}</span>
+                  <span className={`block text-xs ${area === option.value ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{option.note}</span>
+                </button>
+              ))}
+            </div>
+          </div>
           <div>
             <label className={labelClass}>Title</label>
             <input
@@ -439,7 +463,7 @@ function AdminPage() {
                 <div>
                   <p className="font-medium">{p.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {new Date(p.published_at) > new Date() ? `Scheduled · ${new Date(p.published_at).toLocaleString()}` : new Date(p.published_at).toLocaleDateString()} · {p.category}
+                    {new Date(p.published_at) > new Date() ? `Scheduled · ${new Date(p.published_at).toLocaleString()}` : new Date(p.published_at).toLocaleDateString()} · {p.category} · {p.publication_area === "rmea" ? "RMEA" : "Journal"}
                   </p>
                 </div>
                 <div className="flex gap-2">

@@ -3,15 +3,15 @@ import { toast } from "sonner";
 import { Copy, Facebook, Linkedin, MessageCircle, Share2, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function SharePost({ title, slug }: { title: string; slug: string }) {
-  const [url, setUrl] = useState(`https://dnhblog.lovable.app/blog/${slug}`);
+export function SharePost({ title, slug, basePath = "/blog" }: { title: string; slug: string; basePath?: string }) {
+  const [url, setUrl] = useState(`https://dnhblog.lovable.app${basePath}/${slug}`);
   const [canNative, setCanNative] = useState(false);
   useEffect(() => {
     const origin = window.location.origin;
     const isPreview = /lovable\.app$/.test(window.location.hostname) && origin.includes("preview");
-    setUrl(`${isPreview || origin.includes("localhost") ? "https://dnhblog.lovable.app" : origin}/blog/${slug}`);
+    setUrl(`${isPreview || origin.includes("localhost") ? "https://dnhblog.lovable.app" : origin}${basePath}/${slug}`);
     setCanNative(typeof navigator.share === "function");
-  }, [slug]);
+  }, [slug, basePath]);
 
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);

@@ -20,27 +20,37 @@ function publicClient() {
 }
 
 export type BlogPost = Database["public"]["Tables"]["posts"]["Row"];
+export type PublicationArea = "journal" | "rmea";
 
-export const listPosts = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient()
-    .from("posts")
-    .select("*")
-    .eq("published", true)
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false });
-  if (error) return [] as BlogPost[];
-  return (data ?? []) as BlogPost[];
-});
+const areaOf = (value: unknown): PublicationArea => (value === "rmea" ? "rmea" : "journal");
+
+export const listPosts = createServerFn({ method: "GET" })
+  .inputValidator((data: { area: PublicationArea }) => ({ area: areaOf(data?.area) }))
+  .handler(async ({ data }) => {
+    const { data: rows, error } = await publicClient()
+      .from("posts")
+      .select("*")
+      .eq("published", true)
+      .eq("publication_area", data.area)
+      .lte("published_at", new Date().toISOString())
+      .order("published_at", { ascending: false });
+    if (error) return [] as BlogPost[];
+    return (rows ?? []) as BlogPost[];
+  });
 
 export const getPost = createServerFn({ method: "GET" })
-  .inputValidator((data: { slug: string }) => data)
+  .inputValidator((data: { slug: string; area: PublicationArea }) => ({
+    slug: String(data?.slug ?? ""),
+    area: areaOf(data?.area),
+  }))
   .handler(async ({ data }) => {
     const { data: post } = await publicClient()
       .from("posts")
       .select("*")
       .eq("slug", data.slug)
       .eq("published", true)
-    .lte("published_at", new Date().toISOString())
+      .eq("publication_area", data.area)
+      .lte("published_at", new Date().toISOString())
       .maybeSingle();
     return (post ?? null) as BlogPost | null;
   });
