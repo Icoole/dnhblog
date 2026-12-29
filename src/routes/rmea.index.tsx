@@ -55,7 +55,7 @@ function RmeaPage() {
 
   return (
     <SiteShell>
-      <section className="border-b border-border bg-secondary/50">
+      <section className="brand-panel border-b border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:py-20 editorial-enter">
           <div>
             <p className="label-caps inline-flex items-center gap-2 text-xs text-primary"><span className="h-2 w-2 rounded-full bg-gold" /> A Newsletter Series</p>
@@ -77,7 +77,7 @@ function RmeaPage() {
       <section className="mx-auto max-w-6xl px-6 py-14" aria-label="What the letters cover">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {themes.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="story-item rounded-lg border border-border bg-card p-6" style={{ boxShadow: "var(--shadow-editorial)" }}>
+            <div key={title} className="brand-card story-item p-6">
               <Icon className="h-6 w-6 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <h2 className="font-serif mt-4 text-2xl leading-tight">{title}</h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
@@ -92,7 +92,7 @@ function RmeaPage() {
         {letters.length ? (
           <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {letters.map((post) => (
-              <article key={post.id} className="story-item min-w-0">
+              <article key={post.id} className="brand-card story-item min-w-0">
                 <ArticleLink area="rmea" slug={post.slug} aria-label={`Read ${post.title}`}>
                   <PostCover url={post.cover_image_url} title={post.title} />
                 </ArticleLink>

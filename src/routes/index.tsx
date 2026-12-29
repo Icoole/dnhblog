@@ -63,7 +63,7 @@ function BlogIndex() {
       </section>
 
       {!browsing && featured ? (
-        <section className="border-y border-border bg-secondary/50">
+        <section className="brand-panel border-y border-border">
           <article className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-8 md:grid-cols-[1.05fr_1fr] md:gap-14 md:py-12 editorial-enter editorial-late">
             <Link to="/blog/$slug" params={{ slug: featured.slug }} aria-label={`Read ${featured.title}`}>
               <PostCover url={featured.cover_image_url} title={featured.title} large />
@@ -88,7 +88,7 @@ function BlogIndex() {
           {categories.map((item) => <Button key={item} size="sm" variant={category === item ? "default" : "ghost"} onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</Button>)}
         </div>
         {articles.length ? <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((post) => <article key={post.id} className="story-item min-w-0">
+          {articles.map((post) => <article key={post.id} className="brand-card story-item min-w-0">
             <Link to="/blog/$slug" params={{ slug: post.slug }} aria-label={`Read ${post.title}`}><PostCover url={post.cover_image_url} title={post.title} /></Link>
             <div className="pt-5"><p className="label-caps text-xs font-medium text-primary">{post.category}</p>
               <h3 className="font-serif mt-3 text-3xl leading-tight"><Link to="/blog/$slug" params={{ slug: post.slug }}>{post.title}</Link></h3>

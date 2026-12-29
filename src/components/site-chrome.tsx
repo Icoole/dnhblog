@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import logoMark from "@/assets/daffodils-logo-mark.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+    <header className="brand-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 md:px-6">
         <Link to="/" className="flex items-center gap-2 leading-none" aria-label="Daffodils Nexus Hub blog">
           <img src={logoMark.url} alt="" className="h-12 w-14 object-contain" />
@@ -25,7 +25,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t-4 border-gold bg-primary text-primary-foreground">
+    <footer className="brand-footer mt-20 border-t-4 border-gold bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-2">
         <div>
         <div className="flex items-center gap-3">
@@ -52,8 +52,15 @@ export function SiteFooter() {
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="brand-shell flex min-h-screen flex-col">
       <SiteHeader />
+      <div className="holiday-ribbon px-5 py-3 text-center">
+        <p className="inline-flex items-center justify-center gap-3 text-xs font-medium tracking-wide sm:text-sm">
+          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>A season of joy. A new chapter of possibility.</span>
+          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </p>
+      </div>
       <main className="flex-1">{children}</main>
       <SiteFooter />
     </div>

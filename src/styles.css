@@ -48,15 +48,15 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.004 110);
+  --background: oklch(0.985 0.009 95);
   --foreground: oklch(0.25 0.035 160);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.02 62);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.02 62);
-  --primary: oklch(0.37 0.065 160);
+  --primary: oklch(0.34 0.075 155);
   --primary-foreground: oklch(0.99 0.008 95);
-  --secondary: oklch(0.94 0.025 145);
+  --secondary: oklch(0.945 0.035 145);
   --secondary-foreground: oklch(0.3 0.055 160);
   --muted: oklch(0.955 0.012 145);
   --muted-foreground: oklch(0.48 0.018 155);
@@ -76,6 +76,9 @@
   --font-body: "Source Sans 3", system-ui, sans-serif;
   --font-serif: "DM Serif Display", Georgia, serif;
   --shadow-editorial: 0 12px 32px color-mix(in oklch, var(--primary) 7%, transparent);
+  --brand-gradient: linear-gradient(115deg, var(--primary), color-mix(in oklch, var(--primary) 80%, var(--leaf)));
+  --brand-paper: linear-gradient(135deg, color-mix(in oklch, var(--gold-soft) 18%, var(--card)), var(--card) 60%, color-mix(in oklch, var(--secondary) 45%, var(--card)));
+  --brand-line: linear-gradient(90deg, var(--leaf), var(--gold), var(--gold-soft), var(--leaf));
 }
 
 @layer base {
@@ -110,6 +113,22 @@
 }
 
 .brand-script { font-family: "Dancing Script", cursive; }
+.brand-shell {
+  background: radial-gradient(ellipse at 0% 15%, color-mix(in oklch, var(--gold-soft) 24%, transparent), transparent 45%), radial-gradient(ellipse at 100% 45%, color-mix(in oklch, var(--secondary) 65%, transparent), transparent 50%), var(--background);
+}
+.brand-header { border-top: 3px solid var(--gold); box-shadow: 0 4px 24px color-mix(in oklch, var(--primary) 5%, transparent); }
+.brand-header .brand-script { color: var(--primary); }
+.holiday-ribbon { color: var(--primary-foreground); background: var(--brand-gradient); border-bottom: 1px solid var(--gold); }
+.holiday-ribbon svg { color: var(--gold-soft); }
+.brand-footer { position: relative; background: radial-gradient(ellipse at 100% 0%, color-mix(in oklch, var(--leaf) 25%, transparent), transparent 60%), var(--primary); }
+.brand-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--brand-line); }
+.brand-panel { background: var(--brand-paper); border-top: 3px solid var(--gold); box-shadow: var(--shadow-editorial); }
+.brand-card { border: 1px solid var(--border); border-top: 2px solid var(--gold); border-radius: var(--radius-lg); background: var(--brand-paper); padding: 1rem; box-shadow: var(--shadow-editorial); }
+.brand-card:hover { border-color: color-mix(in oklch, var(--gold) 65%, var(--border)); }
+.brand-shell .prose-wholesome { border-left: 2px solid var(--gold-soft); padding-left: 1.5rem; }
+.brand-shell input:focus-visible, .brand-shell textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.brand-shell ::selection { background: var(--gold-soft); color: var(--foreground); }
+.brand-shell .cover-frame { border: 1px solid color-mix(in oklch, var(--gold) 35%, var(--border)); background: var(--brand-paper); }
 .cover-frame { display: flex; align-items: center; justify-content: center; height: 320px; background: var(--cream); overflow: hidden; border-radius: var(--radius); }
 .cover-frame img { height: 100%; width: 100%; object-fit: contain; transition: transform 500ms ease; }
 .cover-frame-image { animation: cover-float 7.5s ease-in-out infinite; box-shadow: 0 14px 30px -18px color-mix(in oklch, var(--primary) 48%, transparent), 0 0 24px -13px color-mix(in oklch, var(--gold) 55%, transparent); transition: box-shadow 450ms ease; }
@@ -139,7 +158,7 @@
     margin: 2rem 0 0.75rem;
   }
   & a {
-    color: var(--gold);
+    color: var(--primary);
     text-decoration: underline;
   }
 }
