@@ -43,6 +43,13 @@
       "when": 1798452280163,
       "tag": "0005_add_post_publication_area",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798541494753,
+      "tag": "0006_add_header_advertisement",
+      "breakpoints": true
     }
   ]
 }

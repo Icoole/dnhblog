@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      header_advertisement: {
+        Row: {
+          active: boolean
+          id: string
+          image_url: string | null
+          message: string
+          target_url: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          id?: string
+          image_url?: string | null
+          message?: string
+          target_url: string
+          title: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          image_url?: string | null
+          message?: string
+          target_url?: string
+          title?: string
+        }
+        Relationships: []
+      }
       post_comments: {
         Row: {
           approved: boolean

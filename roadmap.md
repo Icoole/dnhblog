@@ -1,4 +1,5 @@
 # Blog redesign
+- [x] Replace the festive strip with an admin-managed advertising space and verify visibility and links; leave it empty for the admin’s own ads.
 - [x] Add hidden RMEA (Realities with MAE) section using the linked design, and let admins publish to Journal or RMEA.
 - [x] Refresh the blog and article presentation with Daffodils colors and restrained motion.
 - [x] Show uploaded images clearly; avoid empty cover blocks for articles without images.

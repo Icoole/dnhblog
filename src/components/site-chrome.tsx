@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import logoMark from "@/assets/daffodils-logo-mark.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AdvertisementBanner } from "@/components/advertisement-banner";
 
 export function SiteHeader() {
   return (
@@ -54,13 +55,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="brand-shell flex min-h-screen flex-col">
       <SiteHeader />
-      <div className="holiday-ribbon px-5 py-3 text-center">
-        <p className="inline-flex items-center justify-center gap-3 text-xs font-medium tracking-wide sm:text-sm">
-          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>A season of joy. A new chapter of possibility.</span>
-          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </p>
-      </div>
+      <AdvertisementBanner />
       <main className="flex-1">{children}</main>
       <SiteFooter />
     </div>

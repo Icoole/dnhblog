@@ -6,6 +6,7 @@ import { Trash2, Upload, Plus, X, Pencil } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { SiteShell } from "@/components/site-chrome";
+import { AdminAdvertisement } from "@/components/admin-advertisement";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -248,6 +249,8 @@ function AdminPage() {
             Sign out
           </button>
         </div>
+
+        <AdminAdvertisement />
 
         <form onSubmit={savePost} className="mt-10 space-y-5">
           <div role="group" aria-label="Publish to">
