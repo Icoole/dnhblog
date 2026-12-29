@@ -1,3 +1,7 @@
+- [x] Add multiple admin-managed advertisements, a rotating reader slider, and a section-wide visibility switch.
+- [x] Add editable social media accounts including YouTube to the public footer.
+- [x] Move the journal tagline above the title and remove the old masthead strip.
+- [x] Add a cheerful newsletter popup that stores subscriptions privately.
 # Blog redesign
 - [x] Replace the festive strip with an admin-managed advertising space and verify visibility and links; leave it empty for the admin’s own ads.
 - [x] Add hidden RMEA (Realities with MAE) section using the linked design, and let admins publish to Journal or RMEA.

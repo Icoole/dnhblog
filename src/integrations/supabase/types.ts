@@ -17,6 +17,7 @@ export type Database = {
       header_advertisement: {
         Row: {
           active: boolean
+          created_at: string
           id: string
           image_url: string | null
           message: string
@@ -26,6 +27,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          created_at?: string
           id?: string
           image_url?: string | null
           message?: string
@@ -34,11 +36,31 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          created_at?: string
           id?: string
           image_url?: string | null
           message?: string
           target_url?: string
           title?: string
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
         }
         Relationships: []
       }
@@ -172,6 +194,37 @@ export type Database = {
           title?: string
           updated_at?: string
           video_url?: string | null
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          advertisement_visible: boolean
+          facebook_url: string | null
+          id: string
+          instagram_url: string | null
+          linkedin_url: string | null
+          x_url: string | null
+          youtube_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          advertisement_visible?: boolean
+          facebook_url?: string | null
+          id?: string
+          instagram_url?: string | null
+          linkedin_url?: string | null
+          x_url?: string | null
+          youtube_url?: string | null
+        }
+        Update: {
+          advertisement_visible?: boolean
+          facebook_url?: string | null
+          id?: string
+          instagram_url?: string | null
+          linkedin_url?: string | null
+          x_url?: string | null
+          youtube_url?: string | null
         }
         Relationships: []
       }

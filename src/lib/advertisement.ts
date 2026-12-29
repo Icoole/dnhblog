@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 const webLink = z.string().trim().url("Enter a complete website link").refine(
   (value) => /^https?:\/\//i.test(value), "Use an http or https website link",
 );
+
 export const advertisementSchema = z.object({
   title: z.string().trim().min(1, "Add an ad headline").max(120),
   message: z.string().trim().max(300),
@@ -13,12 +14,12 @@ export const advertisementSchema = z.object({
   active: z.boolean(),
 });
 
-export const advertisementQuery = (admin = false) => queryOptions({
-  queryKey: ["advertisement", admin ? "admin" : "public"],
+export const advertisementsQuery = (admin = false) => queryOptions({
+  queryKey: ["advertisements", admin ? "admin" : "public"],
   queryFn: async () => {
-    let query = supabase.from("header_advertisement").select("*").eq("id", "main");
+    let query = supabase.from("header_advertisement").select("*");
     if (!admin) query = query.eq("active", true);
-    const { data, error } = await query.maybeSingle();
+    const { data, error } = await query.order("created_at", { ascending: true }).order("id", { ascending: true });
     if (error) throw error;
     return data;
   },

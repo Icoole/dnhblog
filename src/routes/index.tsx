@@ -54,11 +54,8 @@ function BlogIndex() {
   return (
     <SiteShell>
       <section className="mx-auto max-w-6xl px-6 pb-10 pt-12 md:pt-16 editorial-enter">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-          <p className="label-caps flex items-center gap-2 text-xs text-primary"><Flower2 className="h-4 w-4 text-gold" /> The Wholesome Blog</p>
-          <p className="text-xs text-muted-foreground">Faith · Leadership · Purposeful living</p>
-        </div>
-        <h1 className="script-title mt-6 text-5xl md:text-7xl">The Daffodils Journal<span className="text-gold">.</span></h1>
+        <p className="label-caps text-xs text-primary">Faith · Leadership · Purposeful living</p>
+        <h1 className="script-title mt-4 text-5xl md:text-7xl">The Daffodils Journal<span className="text-gold">.</span></h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">Reflections on faith, wholeness, and the quiet work of building a purposeful life.</p>
       </section>
 

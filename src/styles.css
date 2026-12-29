@@ -120,6 +120,8 @@
 .brand-header .brand-script { color: var(--primary); }
 .holiday-ribbon { color: var(--primary-foreground); background: var(--brand-gradient); border-bottom: 1px solid var(--gold); }
 .holiday-ribbon svg { color: var(--gold-soft); }
+.ad-slide { animation: ad-slide 400ms ease both; }
+.newsletter-popup { background: radial-gradient(ellipse at 100% 0%, color-mix(in oklch, var(--gold-soft) 42%, transparent), transparent 55%), var(--card); box-shadow: 0 24px 70px -20px color-mix(in oklch, var(--primary) 45%, transparent); }
 .brand-footer { position: relative; background: radial-gradient(ellipse at 100% 0%, color-mix(in oklch, var(--leaf) 25%, transparent), transparent 60%), var(--primary); }
 .brand-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--brand-line); }
 .brand-panel { background: var(--brand-paper); border-top: 3px solid var(--gold); box-shadow: var(--shadow-editorial); }
@@ -142,6 +144,7 @@
 .story-item:nth-child(3n) .cover-frame-image { animation-delay: -5s; }
 .editorial-enter { animation: editorial-enter 650ms ease both; }
 .editorial-late { animation-delay: 120ms; }
+@keyframes ad-slide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes cover-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes editorial-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 640px) { .cover-frame { height: 340px; } .cover-frame-large { height: 420px; } }
