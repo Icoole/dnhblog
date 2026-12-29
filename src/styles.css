@@ -40,6 +40,8 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-leaf: var(--leaf);
+  --color-daffodil: var(--daffodil);
+  --color-daffodil-soft: var(--daffodil-soft);
   --font-display: var(--font-display);
   --font-label: var(--font-label);
   --font-body: var(--font-body);
@@ -71,6 +73,8 @@
   --gold: oklch(0.72 0.125 80);
   --gold-soft: oklch(0.87 0.07 88);
   --leaf: oklch(0.48 0.13 134);
+  --daffodil: oklch(0.845 0.163 92);
+  --daffodil-soft: oklch(0.925 0.09 96);
   --font-display: "DM Serif Display", Georgia, serif;
   --font-label: "Source Sans 3", system-ui, sans-serif;
   --font-body: "Source Sans 3", system-ui, sans-serif;
@@ -116,10 +120,30 @@
 .brand-shell {
   background: radial-gradient(ellipse at 0% 15%, color-mix(in oklch, var(--gold-soft) 24%, transparent), transparent 45%), radial-gradient(ellipse at 100% 45%, color-mix(in oklch, var(--secondary) 65%, transparent), transparent 50%), var(--background);
 }
-.brand-header { border-top: 3px solid var(--gold); box-shadow: 0 4px 24px color-mix(in oklch, var(--primary) 5%, transparent); }
+.brand-header {
+  border-top: 3px solid var(--gold);
+  border-bottom: 1px solid color-mix(in oklch, var(--gold) 55%, var(--border));
+  background:
+    radial-gradient(ellipse at 10% 0%, color-mix(in oklch, var(--daffodil-soft) 90%, transparent), transparent 58%),
+    radial-gradient(ellipse at 92% 120%, color-mix(in oklch, var(--gold-soft) 78%, transparent), transparent 62%),
+    linear-gradient(100deg,
+      color-mix(in oklch, var(--daffodil) 88%, var(--cream)) 0%,
+      color-mix(in oklch, var(--daffodil) 64%, var(--cream)) 46%,
+      color-mix(in oklch, var(--gold-soft) 78%, var(--cream)) 100%);
+  box-shadow: 0 6px 26px color-mix(in oklch, var(--gold) 24%, transparent);
+}
 .brand-header .brand-script { color: var(--primary); }
-.holiday-ribbon { color: var(--primary-foreground); background: var(--brand-gradient); border-bottom: 1px solid var(--gold); }
-.holiday-ribbon svg { color: var(--gold-soft); }
+.brand-header .label-caps { color: color-mix(in oklch, var(--primary) 70%, var(--daffodil)); }
+.brand-header nav, .brand-header nav a, .brand-header nav button { color: var(--primary); }
+.brand-header nav a:hover, .brand-header nav button:hover { color: color-mix(in oklch, var(--primary) 82%, var(--gold)); }
+.holiday-ribbon {
+  color: var(--primary-foreground);
+  background: linear-gradient(180deg,
+    color-mix(in oklch, var(--daffodil) 42%, var(--primary)) 0%,
+    var(--primary) 72%);
+  border-bottom: 1px solid var(--gold);
+}
+.holiday-ribbon svg { color: var(--daffodil-soft); }
 .brand-footer { position: relative; background: radial-gradient(ellipse at 100% 0%, color-mix(in oklch, var(--leaf) 25%, transparent), transparent 60%), var(--primary); }
 .brand-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--brand-line); }
 .brand-panel { background: var(--brand-paper); border-top: 3px solid var(--gold); box-shadow: var(--shadow-editorial); }
