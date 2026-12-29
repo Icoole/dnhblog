@@ -6,7 +6,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 
 export function SiteHeader() {
   return (
-    <header className="brand-header sticky top-0 z-40">
+    <header className="brand-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 md:px-6">
         <Link to="/" className="flex items-center gap-2 leading-none" aria-label="Daffodils Nexus Hub blog">
           <img src={logoMark.url} alt="" className="h-12 w-14 object-contain" />
