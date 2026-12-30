@@ -130,6 +130,15 @@
 .brand-shell .prose-wholesome { border-left: 2px solid var(--gold-soft); padding-left: 1.5rem; }
 .brand-shell input:focus-visible, .brand-shell textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .brand-shell ::selection { background: var(--gold-soft); color: var(--foreground); }
+
+/* Pressed buttons turn daffodils gold. */
+button:active,
+[role="button"]:active {
+  background-color: var(--gold);
+  color: var(--primary);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--gold-soft) 55%, transparent);
+}
 .brand-shell .cover-frame { border: 1px solid color-mix(in oklch, var(--gold) 35%, var(--border)); background: var(--brand-paper); }
 .cover-frame { display: flex; align-items: center; justify-content: center; height: 320px; background: var(--cream); overflow: hidden; border-radius: var(--radius); }
 .cover-frame img { height: 100%; width: 100%; object-fit: contain; transition: transform 500ms ease; }
