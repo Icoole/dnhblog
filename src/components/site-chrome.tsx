@@ -22,6 +22,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1 text-xs sm:gap-4" aria-label="Main navigation">
           <Button variant="ghost" size="sm" asChild><Link to="/">Journal</Link></Button>
+          <Button variant="ghost" size="sm" asChild><Link to="/rmea">RMEA</Link></Button>
         </nav>
       </div>
     </header>
