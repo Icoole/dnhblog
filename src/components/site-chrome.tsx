@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -8,6 +8,35 @@ import { Button } from "@/components/ui/button";
 import { AdvertisementBanner } from "@/components/advertisement-banner";
 import { NewsletterPopup } from "@/components/newsletter-popup";
 import { siteSettingsQuery } from "@/lib/site-settings";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Journal", isActive: (path: string) => path === "/" || path.startsWith("/blog") },
+  { to: "/rmea", label: "RMEA", isActive: (path: string) => path === "/rmea" || path.startsWith("/rmea/") },
+] as const;
+
+function MainNav() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  return (
+    <nav className="flex items-center gap-1 text-xs sm:gap-4" aria-label="Main navigation">
+      {NAV_ITEMS.map((item) => {
+        const active = item.isActive(pathname);
+        return (
+          <Button
+            key={item.to}
+            variant="ghost"
+            size="sm"
+            asChild
+            aria-current={active ? "page" : undefined}
+            className={active ? "bg-gold text-primary hover:bg-gold hover:text-primary" : undefined}
+          >
+            <Link to={item.to}>{item.label}</Link>
+          </Button>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -20,10 +49,7 @@ export function SiteHeader() {
             <span className="label-caps block text-[0.6rem] text-muted-foreground">Nexus Hub</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-1 text-xs sm:gap-4" aria-label="Main navigation">
-          <Button variant="ghost" size="sm" asChild><Link to="/">Journal</Link></Button>
-          <Button variant="ghost" size="sm" asChild><Link to="/rmea">RMEA</Link></Button>
-        </nav>
+        <MainNav />
       </div>
     </header>
   );
