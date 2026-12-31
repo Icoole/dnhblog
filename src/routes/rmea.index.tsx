@@ -1,12 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowRight, Briefcase, Feather, HeartHandshake, Sunrise } from "lucide-react";
+import { ArrowRight, Briefcase, Feather, HeartHandshake, Sunrise } from "lucide-react";
 
-import rmeaMark from "@/assets/rmea-mark.jpeg.asset.json";
 import { ArticleLink } from "@/components/article-link";
 import { PostCover } from "@/components/post-cover";
 import { SiteShell } from "@/components/site-chrome";
-import { Button } from "@/components/ui/button";
 import { postsQuery } from "@/lib/post-queries";
 
 const lettersQuery = postsQuery("rmea");
@@ -56,20 +54,12 @@ function RmeaPage() {
   return (
     <SiteShell>
       <section className="brand-panel border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:py-20 editorial-enter">
+        <div className="mx-auto max-w-6xl px-6 py-14 md:py-20 editorial-enter">
           <div>
-            <p className="label-caps inline-flex items-center gap-2 text-xs text-primary"><span className="h-2 w-2 rounded-full bg-gold" /> A Newsletter Series</p>
-            <h1 className="script-title mt-5 text-5xl md:text-7xl">Realities With MAE<span className="text-gold">.</span></h1>
+            <h1 className="script-title text-5xl md:text-7xl">Realities With MAE<span className="text-gold">.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
               {description} Written plainly, sent regularly, meant to be read slowly.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href="#letters">Read the letters <ArrowDown /></a></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/">Read the Journal</Link></Button>
-            </div>
-          </div>
-          <div className="rmea-portrait mx-auto w-full max-w-sm">
-            <img src={rmeaMark.url} alt="Mary-Anne Egwunyenga" width={500} height={500} fetchPriority="high" className="aspect-square w-full rounded-full bg-card object-contain" />
           </div>
         </div>
       </section>
