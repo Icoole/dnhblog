@@ -58,9 +58,9 @@ export function SiteHeader() {
 function SocialLinks() {
   const { data: settings } = useQuery(siteSettingsQuery);
   const links: { label: string; url: string | null | undefined; Icon: LucideIcon | null }[] = [
-    { label: "YouTube", url: settings?.youtube_url, Icon: Youtube },
-    { label: "Instagram", url: settings?.instagram_url, Icon: Instagram },
     { label: "Facebook", url: settings?.facebook_url, Icon: Facebook },
+    { label: "Instagram", url: settings?.instagram_url, Icon: Instagram },
+    { label: "YouTube", url: settings?.youtube_url, Icon: Youtube },
     { label: "X", url: settings?.x_url, Icon: null },
     { label: "LinkedIn", url: settings?.linkedin_url, Icon: Linkedin },
   ];
@@ -72,7 +72,7 @@ function SocialLinks() {
       {visibleLinks.map(({ label, url, Icon }) => {
         if (!url) return null;
         return (
-          <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground transition-colors hover:border-gold-soft hover:text-gold-soft">
+          <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground transition-colors hover:border-gold-soft hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft">
             {Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : <span aria-hidden="true" className="text-sm font-semibold">X</span>}
           </a>
         );
