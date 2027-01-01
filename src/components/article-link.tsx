@@ -6,7 +6,7 @@ type Props = { area: PublicationArea; slug: string; className?: string; "aria-la
 
 export function ArticleLink({ area, slug, children, ...rest }: Props) {
   return area === "rmea" ? (
-    <Link to="/rmea/$slug" params={{ slug }} {...rest}>{children}</Link>
+    <Link to="/rmae/$slug" params={{ slug }} {...rest}>{children}</Link>
   ) : (
     <Link to="/blog/$slug" params={{ slug }} {...rest}>{children}</Link>
   );

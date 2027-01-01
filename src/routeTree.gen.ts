@@ -15,6 +15,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiPostReactionsRouteImport } from './routes/api.post-reactions'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as RmaeIndexRouteImport } from './routes/rmae.index'
+import { Route as RmaeSlugRouteImport } from './routes/rmae.$slug'
 import { Route as RmeaIndexRouteImport } from './routes/rmea.index'
 import { Route as RmeaSlugRouteImport } from './routes/rmea.$slug'
 
@@ -47,6 +49,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RmaeIndexRoute = RmaeIndexRouteImport.update({
+  id: '/rmae/',
+  path: '/rmae/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RmaeSlugRoute = RmaeSlugRouteImport.update({
+  id: '/rmae/$slug',
+  path: '/rmae/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RmeaIndexRoute = RmeaIndexRouteImport.update({
   id: '/rmea/',
   path: '/rmea/',
@@ -64,7 +76,9 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmae/$slug': typeof RmaeSlugRoute
   '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmae/': typeof RmaeIndexRoute
   '/rmea/': typeof RmeaIndexRoute
 }
 export interface FileRoutesByTo {
@@ -73,7 +87,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmae/$slug': typeof RmaeSlugRoute
   '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmae': typeof RmaeIndexRoute
   '/rmea': typeof RmeaIndexRoute
 }
 export interface FileRoutesById {
@@ -84,7 +100,9 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/api/post-reactions': typeof ApiPostReactionsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/rmae/$slug': typeof RmaeSlugRoute
   '/rmea/$slug': typeof RmeaSlugRoute
+  '/rmae/': typeof RmaeIndexRoute
   '/rmea/': typeof RmeaIndexRoute
 }
 export interface FileRouteTypes {
@@ -95,7 +113,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/api/post-reactions'
     | '/blog/$slug'
+    | '/rmae/$slug'
     | '/rmea/$slug'
+    | '/rmae/'
     | '/rmea/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -104,7 +124,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/api/post-reactions'
     | '/blog/$slug'
+    | '/rmae/$slug'
     | '/rmea/$slug'
+    | '/rmae'
     | '/rmea'
   id:
     | '__root__'
@@ -114,7 +136,9 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/api/post-reactions'
     | '/blog/$slug'
+    | '/rmae/$slug'
     | '/rmea/$slug'
+    | '/rmae/'
     | '/rmea/'
   fileRoutesById: FileRoutesById
 }
@@ -124,7 +148,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ApiPostReactionsRoute: typeof ApiPostReactionsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  RmaeSlugRoute: typeof RmaeSlugRoute
   RmeaSlugRoute: typeof RmeaSlugRoute
+  RmaeIndexRoute: typeof RmaeIndexRoute
   RmeaIndexRoute: typeof RmeaIndexRoute
 }
 
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rmae/': {
+      id: '/rmae/'
+      path: '/rmae'
+      fullPath: '/rmae/'
+      preLoaderRoute: typeof RmaeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rmae/$slug': {
+      id: '/rmae/$slug'
+      path: '/rmae/$slug'
+      fullPath: '/rmae/$slug'
+      preLoaderRoute: typeof RmaeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rmea/': {
       id: '/rmea/'
       path: '/rmea'
@@ -206,7 +246,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ApiPostReactionsRoute: ApiPostReactionsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  RmaeSlugRoute: RmaeSlugRoute,
   RmeaSlugRoute: RmeaSlugRoute,
+  RmaeIndexRoute: RmaeIndexRoute,
   RmeaIndexRoute: RmeaIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -26,7 +26,7 @@ export function ArticleView({ post: data, related, area }: { post: BlogPost; rel
   return (
     <article className="mx-auto max-w-3xl px-6 py-12 editorial-enter">
       {area === "rmea" ? (
-        <Link to="/rmea" className={backClass}><ArrowLeft className="h-3 w-3" /> All letters</Link>
+        <Link to="/rmae" className={backClass}><ArrowLeft className="h-3 w-3" /> All letters</Link>
       ) : (
         <Link to="/" className={backClass}><ArrowLeft className="h-3 w-3" /> All articles</Link>
       )}
@@ -91,7 +91,7 @@ export function ArticleView({ post: data, related, area }: { post: BlogPost; rel
         </div>
       ) : null}
 
-      <SharePost title={data.title} slug={data.slug} basePath={area === "rmea" ? "/rmea" : "/blog"} />
+      <SharePost title={data.title} slug={data.slug} basePath={area === "rmea" ? "/rmae" : "/blog"} />
       <PostInteractions postId={data.id} />
       {more.length ? (
         <section className="mt-16 border-t border-border pt-8" aria-label={area === "rmea" ? "More letters" : "More articles"}>

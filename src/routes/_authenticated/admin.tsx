@@ -260,7 +260,7 @@ function AdminPage() {
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {([
                 { value: "journal", name: "Journal", note: "The main Daffodils blog" },
-                { value: "rmea", name: "RMEA", note: "Realities with MAE letters" },
+                { value: "rmea", name: "RMAE", note: "Realities with MAE letters" },
               ] as const).map((option) => (
                 <button
                   key={option.value}
@@ -468,7 +468,7 @@ function AdminPage() {
                 <div>
                   <p className="font-medium">{p.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {new Date(p.published_at) > new Date() ? `Scheduled · ${new Date(p.published_at).toLocaleString()}` : new Date(p.published_at).toLocaleDateString()} · {p.category} · {p.publication_area === "rmea" ? "RMEA" : "Journal"}
+                    {new Date(p.published_at) > new Date() ? `Scheduled · ${new Date(p.published_at).toLocaleString()}` : new Date(p.published_at).toLocaleDateString()} · {p.category} · {p.publication_area === "rmea" ? "RMAE" : "Journal"}
                   </p>
                 </div>
                 <div className="flex gap-2">

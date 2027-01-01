@@ -100,7 +100,7 @@ export function AdminAdvertisement() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="advertising-heading" className="font-serif text-3xl">Advertising space</h2>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">Create one or more ads. Active ads rotate in the strip on Journal, RMEA, and article pages.</p>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">Create one or more ads. Active ads rotate in the strip on Journal, RMAE, and article pages.</p>
         </div>
         <span className="label-caps rounded-full border border-border px-3 py-1 text-[0.6rem] text-muted-foreground">
           {settingsQuery.data?.advertisement_visible ? "Section visible" : "Section hidden"}

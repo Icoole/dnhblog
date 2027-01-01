@@ -1,76 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-
-import { postQuery, postsQuery } from "@/lib/post-queries";
-import { ArticleView } from "@/components/article-view";
-import { SiteShell } from "@/components/site-chrome";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/rmea/$slug")({
-  loader: async ({ context, params }) => {
-    const [post] = await Promise.all([
-      context.queryClient.ensureQueryData(postQuery("rmea", params.slug)),
-      context.queryClient.ensureQueryData(postsQuery("rmea")),
-    ]);
-    if (!post) throw notFound();
-    return post;
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: "/rmae/$slug", params: { slug: params.slug } });
   },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [
-          { title: "Unavailable — Daffodils Nexus Hub" },
-          { name: "description", content: "This letter is unavailable." },
-          { property: "og:title", content: "Unavailable — Daffodils Nexus Hub" },
-          { property: "og:description", content: "This letter is unavailable." },
-          { property: "og:type", content: "article" },
-          { name: "twitter:card", content: "summary" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
-    }
-    return {
-      meta: [
-        { title: `${loaderData.title} — Realities with MAE` },
-        { name: "description", content: loaderData.excerpt },
-        { property: "og:title", content: loaderData.title },
-        { property: "og:description", content: loaderData.excerpt },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(loaderData.cover_image_url?.startsWith("https://")
-          ? [
-              { property: "og:image", content: loaderData.cover_image_url },
-              { name: "twitter:image", content: loaderData.cover_image_url },
-            ]
-          : []),
-      ],
-    };
-  },
-  notFoundComponent: () => (
-    <SiteShell>
-      <div className="mx-auto max-w-2xl px-6 py-24 text-center">
-        <h1 className="script-title text-4xl">Letter not found</h1>
-        <Link to="/rmea" className="label-caps mt-6 inline-block text-xs text-primary">
-          Back to Realities with MAE
-        </Link>
-      </div>
-    </SiteShell>
-  ),
-  errorComponent: () => (
-    <SiteShell>
-      <p className="py-24 text-center text-muted-foreground">This letter could not be loaded.</p>
-    </SiteShell>
-  ),
-  component: PostPage,
 });
-
-function PostPage() {
-  const { slug } = Route.useParams();
-  const { data } = useSuspenseQuery(postQuery("rmea", slug));
-  const { data: related } = useSuspenseQuery(postsQuery("rmea"));
-  if (!data) return null;
-  return (
-    <SiteShell>
-      <ArticleView post={data} related={related} area="rmea" />
-    </SiteShell>
-  );
-}

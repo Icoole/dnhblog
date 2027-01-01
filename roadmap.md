@@ -13,3 +13,4 @@
 - [ ] Delete the requested post only after its exact title is confirmed; no post matched “achiev”.
 - [x] Remove the four RMEA theme cards from the RMEA introduction.
 - [x] Remove the "Editor's pick" featured block from the home page.
+- [x] Rename RMEA to RMAE across the site and move its address to /rmae with redirects from the old links.

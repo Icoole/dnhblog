@@ -11,7 +11,7 @@ import { siteSettingsQuery } from "@/lib/site-settings";
 
 const NAV_ITEMS = [
   { to: "/", label: "Journal", isActive: (path: string) => path === "/" || path.startsWith("/blog") },
-  { to: "/rmea", label: "RMEA", isActive: (path: string) => path === "/rmea" || path.startsWith("/rmea/") },
+  { to: "/rmae", label: "RMAE", isActive: (path: string) => path === "/rmae" || path.startsWith("/rmae/") },
 ] as const;
 
 function MainNav() {
