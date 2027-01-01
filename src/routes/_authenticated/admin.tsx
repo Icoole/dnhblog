@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Trash2, Upload, Plus, X, Pencil } from "lucide-react";
+import { Trash2, Upload, Plus, X, Pencil, Eye, EyeOff } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { SiteShell } from "@/components/site-chrome";
@@ -82,6 +82,7 @@ function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [publishAt, setPublishAt] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [visibilityUpdatingId, setVisibilityUpdatingId] = useState<string | null>(null);
   const [area, setArea] = useState<"journal" | "rmea">("journal");
 
   function resetForm() {
@@ -194,6 +195,25 @@ function AdminPage() {
       toast.error(err instanceof Error ? err.message : "Could not save the post");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function togglePostVisibility(post: NonNullable<typeof posts>[number]) {
+    setVisibilityUpdatingId(post.id);
+    try {
+      const { error } = await supabase
+        .from("posts")
+        .update({ published: !post.published })
+        .eq("id", post.id);
+      if (error) throw error;
+      toast.success(post.published ? "Post hidden from readers" : "Post is visible to readers");
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: ["posts"] });
+      await queryClient.invalidateQueries({ queryKey: ["post"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not change post visibility");
+    } finally {
+      setVisibilityUpdatingId(null);
     }
   }
 
@@ -464,14 +484,26 @@ function AdminPage() {
           <h2 className="label-caps text-xs text-primary">Your posts</h2>
           <ul className="mt-4 divide-y divide-border rounded-lg border border-border bg-card">
             {(posts ?? []).map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-4 p-4">
-                <div>
+              <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4 sm:flex sm:justify-between">
+                <div className="min-w-0">
                   <p className="font-medium">{p.title}</p>
                   <p className="text-xs text-muted-foreground">
                     {new Date(p.published_at) > new Date() ? `Scheduled · ${new Date(p.published_at).toLocaleString()}` : new Date(p.published_at).toLocaleDateString()} · {p.category} · {p.publication_area === "rmea" ? "RMAE" : "Journal"}
                   </p>
+                  <p className={`mt-1 text-xs font-medium ${p.published ? "text-primary" : "text-destructive"}`}>
+                    {p.published ? "Visible to readers" : "Hidden from readers"}
+                  </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex shrink-0 gap-2">
+                <button
+                  onClick={() => void togglePostVisibility(p)}
+                  disabled={visibilityUpdatingId === p.id}
+                  className="rounded-md border border-border p-2 text-primary disabled:opacity-60"
+                  aria-label={p.published ? `Hide ${p.title}` : `Show ${p.title}`}
+                  title={p.published ? "Hide from readers" : "Show to readers"}
+                >
+                  {p.published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
                 <button
                   onClick={() => startEdit(p)}
                   className="rounded-md border border-border p-2 text-primary"
