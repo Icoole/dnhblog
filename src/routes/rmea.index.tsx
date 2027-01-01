@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Briefcase, Feather, HeartHandshake, Sunrise } from "lucide-react";
+import { ArrowRight, Feather } from "lucide-react";
 
 import { ArticleLink } from "@/components/article-link";
 import { PostCover } from "@/components/post-cover";
@@ -37,13 +37,6 @@ export const Route = createFileRoute("/rmea/")({
   component: RmeaPage,
 });
 
-const themes = [
-  { icon: Sunrise, title: "Honest Beginnings", text: "Conversations that start where life actually is — not where it looks best." },
-  { icon: Briefcase, title: "Work & Worth", text: "What ambition costs, what it gives back, and how to tell the difference." },
-  { icon: Feather, title: "Faith in Ordinary Days", text: "Holding on to conviction when nothing dramatic is happening." },
-  { icon: HeartHandshake, title: "People & Pressure", text: "Relationships, expectation, and the quiet art of boundaries." },
-];
-
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
@@ -61,18 +54,6 @@ function RmeaPage() {
               {description} Written plainly, sent regularly, meant to be read slowly.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-14" aria-label="What the letters cover">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {themes.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="brand-card story-item p-6">
-              <Icon className="h-6 w-6 text-gold" strokeWidth={1.5} aria-hidden="true" />
-              <h2 className="font-serif mt-4 text-2xl leading-tight">{title}</h2>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
-            </div>
-          ))}
         </div>
       </section>
 

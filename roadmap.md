@@ -11,3 +11,5 @@
 - [x] Verify desktop and mobile reading and browsing; apply required package security update.
 - [x] Hide the Admin navigation link and unpublish non-admin-created content while preserving its records.
 - [ ] Delete the requested post only after its exact title is confirmed; no post matched “achiev”.
+- [x] Remove the four RMEA theme cards from the RMEA introduction.
+- [x] Remove the "Editor's pick" featured block from the home page.
