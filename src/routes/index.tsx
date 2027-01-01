@@ -15,13 +15,13 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(postsQuery),
   head: () => ({
     meta: [
-      { title: "The Wholesome Blog — Daffodils Nexus Hub" },
+      { title: "The Wholeness Blog — Daffodils Nexus Hub" },
       {
         name: "description",
         content:
           "Reflections on leadership, faith, wholeness, and purposeful living from Daffodils Nexus Hub.",
       },
-      { property: "og:title", content: "The Wholesome Blog — Daffodils Nexus Hub" },
+      { property: "og:title", content: "The Wholeness Blog — Daffodils Nexus Hub" },
       {
         property: "og:description",
         content: "Writings on leadership, faith, wholeness, and building a purposeful life.",

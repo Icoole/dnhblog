@@ -13,9 +13,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Write a post — Daffodils Nexus Hub Blog" },
-      { name: "description", content: "Create and manage posts on The Wholesome Blog." },
+      { name: "description", content: "Create and manage posts on The Wholeness Blog." },
       { property: "og:title", content: "Write a post — Daffodils Nexus Hub Blog" },
-      { property: "og:description", content: "Admin area for The Wholesome Blog." },
+      { property: "og:description", content: "Admin area for The Wholeness Blog." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

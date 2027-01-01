@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     return {
       meta: [
-        { title: `${loaderData.title} — The Wholesome Blog` },
+        { title: `${loaderData.title} — The Wholeness Blog` },
         { name: "description", content: loaderData.excerpt },
         { property: "og:title", content: loaderData.title },
         { property: "og:description", content: loaderData.excerpt },

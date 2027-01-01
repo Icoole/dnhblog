@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Wholesome Blog — Daffodils Nexus Hub" },
+      { title: "The Wholeness Blog — Daffodils Nexus Hub" },
       {
         name: "description",
         content: "Reflections on leadership, faith, wholeness, and purposeful living.",

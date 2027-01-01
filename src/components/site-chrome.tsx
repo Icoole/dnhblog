@@ -94,7 +94,7 @@ export function SiteFooter() {
           <SocialLinks />
         </div>
         <div className="md:justify-self-end">
-          <p className="label-caps text-xs text-gold-soft">The Wholesome Blog</p>
+          <p className="label-caps text-xs text-gold-soft">The Wholeness Blog</p>
           <p className="font-serif mt-3 text-3xl">A little reflection.<br />A more purposeful life.</p>
           <Link to="/" className="mt-5 inline-flex items-center gap-2 text-sm">Explore the journal <ArrowUpRight className="h-4 w-4" /></Link>
           <p className="mt-8 text-xs text-primary-foreground/70">© 2026 Daffodils Nexus Hub. All rights reserved.</p>

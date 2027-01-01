@@ -9,9 +9,9 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in — Daffodils Nexus Hub Blog" },
-      { name: "description", content: "Sign in to manage posts on The Wholesome Blog." },
+      { name: "description", content: "Sign in to manage posts on The Wholeness Blog." },
       { property: "og:title", content: "Sign in — Daffodils Nexus Hub Blog" },
-      { property: "og:description", content: "Admin access for The Wholesome Blog." },
+      { property: "og:description", content: "Admin access for The Wholeness Blog." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
